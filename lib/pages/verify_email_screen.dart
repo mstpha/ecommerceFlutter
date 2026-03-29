@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import '../authentication/auth_service.dart';
+
 
 class VerifyEmailScreen extends StatelessWidget {
   final String email;
@@ -8,7 +7,6 @@ class VerifyEmailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final authService = AuthService();
 
     return Scaffold(
       backgroundColor: const Color(0xFF121212),
@@ -73,7 +71,7 @@ class VerifyEmailScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  onPressed: () => context.go('/'),
+                  onPressed: () => Navigator.pushReplacementNamed(context,'/'),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF6C63FF),
                     foregroundColor: Colors.white,

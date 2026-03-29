@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+
 import '../models/product_model.dart';
 import '../services/product_service.dart';
 
@@ -75,11 +75,11 @@ class _ShopScreenState extends State<ShopScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.shopping_cart_outlined, color: Colors.white),
-            onPressed: () => context.push('/cart'),
+            onPressed: () => Navigator.pushNamed(context,'/cart'),
           ),
           IconButton(
             icon: const Icon(Icons.person_outline, color: Colors.white),
-            onPressed: () => context.push('/profile'),
+            onPressed: () => Navigator.pushNamed(context,'/profile'),
           ),
         ],
       ),
@@ -128,7 +128,7 @@ class _ShopScreenState extends State<ShopScreen> {
                           itemBuilder: (context, index) {
                             final product = _filteredProducts[index];
                             return GestureDetector(
-                              onTap: () => context.push('/product-detail', extra: product),
+                              onTap: () => Navigator.pushNamed(context, '/product-detail', arguments: product),
                               child: _ProductCard(product: product),
                             );
                           },
@@ -162,7 +162,7 @@ class _ShopScreenState extends State<ShopScreen> {
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
           itemCount: _categories.length,
-          separatorBuilder: (_, __) => const SizedBox(width: 8),
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
           itemBuilder: (context, index) {
             final cat = _categories[index];
             final isSelected = cat == _selectedCategory;
@@ -257,7 +257,7 @@ class _ProductCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
                 child: Image.network(product.imageUrl!,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) =>
+                    errorBuilder: (_, _, _) =>
                         const Icon(Icons.image_not_supported, color: Colors.grey)),
               )
             : const Icon(Icons.devices, color: Colors.grey, size: 36),
@@ -278,7 +278,7 @@ class _ProductCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             decoration: BoxDecoration(
-              color: const Color(0xFF6C63FF).withOpacity(0.15),
+              color: const Color(0xFF6C63FF).withValues(alpha:0.15),
               borderRadius: BorderRadius.circular(4),
             ),
             child: Text(product.category,

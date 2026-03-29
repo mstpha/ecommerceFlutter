@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../services/cart_service.dart';
 
@@ -80,7 +80,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Future<void> _logout() async {
     await _supabase.auth.signOut();
-    if (mounted) context.go('/login');
+    if (mounted) Navigator.pushReplacementNamed(context,'/login');
   }
 
   double get _cartTotal =>
@@ -199,12 +199,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                     // Checkout button
                     _button('Checkout all', () {
-                      context.push('/checkout', extra: {
+                      Navigator.pushNamed(context,'/checkout', arguments: {
                         'items': _cartItems
                             .map((item) => {
                                   'product': item.product,
                                   'quantity': item.quantity,
-                                  'cartItemId': item.cartItemId,
                                 })
                             .toList(),
                         'isBuyNow': false,

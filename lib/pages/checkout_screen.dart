@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+
 import '../services/cart_service.dart';
 import '../models/product_model.dart';
 
@@ -50,14 +50,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     });
 
     try {
-      // Clear cart if this was a full cart checkout
       if (!widget.isBuyNow) {
         await _cartService.clearCart();
       }
 
       if (mounted) {
-        // Go back to products with success message
-        context.go('/shop');
+        Navigator.pushReplacementNamed(context, '/shop');
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Order confirmed! Thank you for your purchase.'),

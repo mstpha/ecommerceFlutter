@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+
 import '../authentication/auth_service.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -37,7 +37,7 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
       if (response.user != null && mounted) {
-        context.go('/shop');
+        Navigator.pushReplacementNamed(context, '/shop');
       }
     } catch (e) {
       setState(() => _errorMessage = 'Invalid email or password');
@@ -120,7 +120,7 @@ class _LoginScreenState extends State<LoginScreen> {
               // Go to register
               Center(
                 child: GestureDetector(
-                  onTap: () => context.push('/register'),
+                  onTap: () => Navigator.pushNamed(context,'/register'),
                   child: const Text.rich(
                     TextSpan(
                       text: "Don't have an account? ",

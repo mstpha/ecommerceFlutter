@@ -3,6 +3,12 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class AuthService {
   final _supabase = Supabase.instance.client;
 
+  Future<bool> maintainSession() async {
+    final session = _supabase.auth.currentSession;
+    return session != null;
+  }
+
+
   // Login
   Future<AuthResponse> login({
     required String email,

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+
 import '../authentication/auth_service.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -49,7 +49,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       );
 
       if (response.user != null && mounted) {
-        context.push('/verifyemail', extra: _emailController.text.trim());
+        Navigator.pushNamed(context,'/verifyemail', arguments: _emailController.text.trim());
       }
     } catch (e) {
       setState(() => _errorMessage = 'Registration failed. Email may already be in use.');
@@ -143,7 +143,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               // Go to login
               Center(
                 child: GestureDetector(
-                  onTap: () => context.pop(),
+                  onTap: () => Navigator.pop(context),
                   child: const Text.rich(
                     TextSpan(
                       text: 'Already have an account? ',

@@ -17,10 +17,8 @@ class CartItem {
 class CartService {
   final _supabase = Supabase.instance.client;
 
-  // Get current user id
   String get _userId => _supabase.auth.currentUser!.id;
 
-  // Fetch all cart items with product details joined
   Future<List<CartItem>> getCartItems() async {
     final response = await _supabase
         .from('cart_items')
@@ -78,15 +76,35 @@ class CartService {
         .eq('user_id', _userId);
   }
 
-  // Update quantity of a cart item
-  Future<void> updateQuantity(int cartItemId, int quantity) async {
-    if (quantity <= 0) {
-      await removeFromCart(cartItemId);
-    } else {
-      await _supabase
-          .from('cart_items')
-          .update({'quantity': quantity})
-          .eq('id', cartItemId);
-    }
+
+Future<void> setQuantity(int cartItemId, int quantity) async {
+  if (quantity <= 0) {
+    await removeFromCart(cartItemId);
+  } else {
+    await _supabase
+        .from('cart_items')
+        .update({'quantity': quantity})
+        .eq('id', cartItemId);
   }
+}
+
+
+Future<void> updateQuantity(int cartItemId, int quantity) async {
+  if (quantity <= 0) {
+    await removeFromCart(cartItemId);
+  } else {
+    final existingQuantity = await _supabase
+        .from('cart_items')
+        .select('quantity')
+        .eq('id', cartItemId)
+        .single();
+
+    final newQuantity = existingQuantity['quantity'] + quantity;
+
+    await _supabase
+        .from('cart_items')
+        .update({'quantity': newQuantity})
+        .eq('id', cartItemId);
+  }
+}
 }

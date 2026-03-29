@@ -19,7 +19,6 @@ class Product {
     this.imageUrl,
   });
 
-  // Converts a Supabase row (a Map) into a Product object
   factory Product.fromMap(Map<String, dynamic> map) {
     return Product(
       id: map['id'],
